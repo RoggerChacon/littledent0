@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registrar Cita</title>
+
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+
+    <style>
+        body {
+            background: #f1f8ff;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+
+        .navbar-custom {
+            background: linear-gradient(90deg, #28446e, #4dabff);
+            width: 100%;
+        }
+
+        .logo-redondo {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .card-form {
+            width: 60%;
+            margin: 40px auto;
+            padding: 30px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            border: none;
+        }
+
+        h2 {
+            text-align: center;
+            font-weight: bold;
+            color: #003366;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .btn-guardar {
+            background: #003366;
+            color: white;
+            font-weight: bold;
+            width: 160px;
+        }
+
+        .btn-guardar:hover {
+            background: #001f40;
+        }
+
+        .btn-volver {
+            background: #6c757d;
+            color: white;
+            font-weight: bold;
+            width: 160px;
+        }
+
+        .btn-volver:hover {
+            background: #545b62;
+        }
+
+
+       footer {
+    background: linear-gradient(90deg, #28446e, #74b5ff);
+    padding: 25px 10px;
+    margin-top: 40px;
+    color: white;
+    text-align: center;  
+}
+    </style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom shadow-sm py-3 w-100">
+    <div class="container-fluid">
+
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="/">
+            <img src="/Imagenes/logo.jpg" alt="Logo" class="logo-redondo me-2">
+            <span>LittleDent</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="/pacientes">
+                        <i class="bi bi-people-fill"></i> Pacientes
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="/historia-clinica">
+                        <i class="bi bi-file-medical-fill"></i> Historia Clínica
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="/citas">
+                        <i class="bi bi-calendar-check-fill"></i> Citas
+                    </a>
+                </li>
+
+
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="/boletas">
+                        <i class="bi bi-receipt-cutoff"></i> Boletas
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link text-white" href="/recetas">
+                        <i class="bi bi-capsule-pill"></i> Recetas
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+<div class="card-form">
+
+    <h2 th:text="${cita.id == null ? 'Nueva Cita' : 'Editar Cita'}"></h2>
+
+    <form th:action="@{/citas/guardar}" th:object="${cita}" method="post">
+
+        <input type="hidden" th:field="*{id}">
+
+        <label>DNI:</label>
+        <input type="text" th:field="*{dni}" class="form-control" required>
+
+        <label>Paciente:</label>
+        <input type="text" th:field="*{paciente}" class="form-control" required>
+
+        <label>Teléfono:</label>
+        <input type="text" th:field="*{telefono}" class="form-control" required>
+
+        <label>Correo:</label>
+        <input type="email" th:field="*{correo}" class="form-control" required>
+
+        <label>Tratamiento:</label>
+        <input type="text" th:field="*{tratamiento}" class="form-control" required>
+
+        <label>Costo:</label>
+        <input type="number" th:field="*{costo}" step="0.01" class="form-control" required>
+
+        <label>Fecha:</label>
+        <input type="date" th:field="*{fecha}" class="form-control" required>
+
+        <label>Hora:</label>
+        <input type="time" th:field="*{hora}" class="form-control" required>
+
+   
+        <div class="mt-4 d-flex justify-content-between">
+            <a href="/citas" class="btn btn-volver">
+                <i class="bi bi-arrow-left-circle"></i> Volver
+            </a>
+
+            <button class="btn btn-guardar">
+                <i class="bi bi-save-fill"></i> Guardar
+            </button>
+        </div>
+
+    </form>
+
+</div>
+
+
+<footer>
+    <p class="fw-bold mb-1">LittleDent</p>
+    <p class="mb-1">Dirección: Av. Guardia Civil 1321 - Lima, Perú</p>
+
+    <p class="mb-2">Síguenos:</p>
+
+    <div>
+        <a href="#" class="me-3 text-white"><i class="fab fa-facebook"></i> Facebook</a>
+        <a href="#" class="me-3 text-white"><i class="fab fa-instagram"></i> Instagram</a>
+        <a href="#" class="text-white"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Receta Médica</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            background: #f1f8ff;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+
+        .navbar-custom {
+            background: linear-gradient(90deg, #28446e, #4dabff);
+        }
+
+        .logo-redondo {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+
+        .receta-box {
+            background: white;
+            width: 750px;
+            margin: 40px auto;
+            padding: 0;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+            overflow: hidden;
+        }
+
+        .header {
+            position: relative;
+            width: 100%;
+            height: 230px;
+            overflow: hidden;
+        }
+
+        .header-content {
+            position: absolute;
+            top: 45px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .logo-header {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            background: white;
+        }
+
+        .titulo {
+            font-size: 32px;
+            font-weight: bold;
+            color: #28446e; 
+            margin-top: 10px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #1e3a5f;
+        }
+
+        .rx {
+            font-size: 40px;
+            font-weight: bold;
+            color: #1e3a5f;
+        }
+
+        .receta-area {
+            height: 220px;
+            border: 1px solid #b4c7dd;
+            background-image: url('/Imagenes/logo_transparente.png');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: 180px;
+            padding: 15px;
+            border-radius: 5px;
+        }
+
+        hr {
+            border-top: 1px solid #1e3a5f;
+        }
+
+        .firma {
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .btn-area {
+            padding: 20px;
+            text-align: center;
+        }
+
+        footer {
+            background: linear-gradient(90deg, #28446e, #74b5ff);
+            color: white !important;
+            text-align: center;
+            padding: 25px 10px;
+            margin-top: 50px;  
+            width: 100%;
+        }
+
+        footer * {
+            color: white !important;
+        }
+
+        @media print {
+            nav, footer, .btn-area {
+                display: none !important;
+            }
+
+            .receta-box {
+                box-shadow: none;
+                border: none;
+                margin: 0;
+            }
+
+            body {
+                background: white !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-3 shadow-sm">
+    <div class="container-fluid">
+
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="/">
+            <img src="/Imagenes/logo.jpg" class="logo-redondo me-2"> LittleDent
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navItems">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div id="navItems" class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link text-white" href="/"><i class="fa fa-home"></i> Inicio</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="/pacientes"><i class="fa fa-users"></i> Pacientes</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="/historia-clinica"><i class="fa fa-file-medical"></i> Historias</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="/citas"><i class="fa fa-calendar-check"></i> Citas</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="/boletas"><i class="fa fa-receipt"></i> Boletas</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="/recetas"><i class="fa fa-prescription"></i> Recetas</a></li>
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+<div class="receta-box">
+    <div class="header">
+
+ 
+        <svg viewBox="0 0 1440 320" style="width:100%; display:block;">
+            <defs>
+                <linearGradient id="gradienteHeader" x1="0" x2="0" y1="0" y2="1">
+                    <stop offset="0%" stop-color="#0d47a1"/>
+                    <stop offset="100%" stop-color="#1565c0"/>
+                </linearGradient>
+            </defs>
+
+            <path fill="url(#gradienteHeader)"
+                  d="M0,0 L1440,0 L1440,160 
+                     Q1080,260 720,180 
+                     Q360,100 0,180 Z">
+            </path>
+        </svg>
+
+        <div class="header-content">
+            <img src="/Imagenes/logo.jpg" class="logo-header">
+            <div class="titulo">Receta Médica</div>
+        </div>
+    </div>
+
+    <div class="content">
+        <p><span class="label">Fecha de emisión:</span> <span th:text="${receta.fechaEmision}"></span></p>
+        <p><span class="label">Paciente:</span> <span th:text="${receta.nombrePaciente}"></span></p>
+        <p><span class="label">DNI:</span> <span th:text="${receta.dniPaciente}"></span></p>
+
+        <hr>
+
+        <p class="rx">Rx:</p>
+
+        <div class="receta-area">
+            <p><span class="label">Medicamento:</span> <span th:text="${receta.medicamento}"></span></p>
+            <p><span class="label">Dosis:</span> <span th:text="${receta.dosis}"></span></p>
+            <p><span class="label">Frecuencia:</span> <span th:text="${receta.frecuencia}"></span></p>
+            <p><span class="label">Duración:</span> <span th:text="${receta.duracion}"></span></p>
+
+            <p class="label mt-3">Indicaciones:</p>
+            <p th:text="${receta.indicacionesAdicionales}"></p>
+        </div>
+
+        <div class="firma">
+            _________________________________ <br>
+            <strong th:text="${receta.nombreMedico}"></strong><br>
+            CMP: <span th:text="${receta.cmp}"></span>
+        </div>
+    </div>
+
+    <div class="btn-area">
+        <button onclick="window.print()" class="btn btn-primary">Imprimir</button>
+        <a href="/recetas" class="btn btn-secondary">Volver</a>
+    </div>
+</div>
+
+
+<footer>
+    <p class="fw-bold mb-1">LittleDent</p>
+    <p class="mb-1">Dirección: Av. Guardia Civil 1321 - Lima, Perú</p>
+
+    <p class="mb-2">Síguenos:</p>
+
+    <div>
+        <a href="#" class="me-3 text-white"><i class="fab fa-facebook"></i> Facebook</a>
+        <a href="#" class="me-3 text-white"><i class="fab fa-instagram"></i> Instagram</a>
+        <a href="#" class="text-white"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+</footer>
+
+</body>
+</html>

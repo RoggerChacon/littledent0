@@ -1,0 +1,28 @@
+# Etapa 1: compilamos el proyecto con Maven
+
+FROM maven:3.9-eclipse-temurin-21 AS build
+
+WORKDIR /applittledent0
+
+# Copiamos primero solo el pom.xml para aprovechar el cache de Docker:
+# si no cambian las dependencias, no se vuelven a descargar en cada build.
+COPY pom.xml .
+RUN mvn dependency:go-offline -B
+
+# Ahora copiamos el código fuente y compilamos
+COPY src ./src
+RUN mvn clean package -DskipTests
+
+
+# Etapa 2: Runtime (imagen final, liviana, solo con el JRE)
+
+FROM eclipse-temurin:21-jre-jammy
+
+WORKDIR /applittledent0
+
+# Copiamos el .jar generado en la etapa de build
+COPY --from=build /applittledent0/target/littledent0-0.0.1-SNAPSHOT.jar app.jar
+
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "app.jar"]

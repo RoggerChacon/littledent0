@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Littledent - Inicio</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body { background: #f1f8ff; margin: 0; padding: 0; }
+
+        .navbar-custom {
+            background: linear-gradient(90deg, #28446e, #4dabff);
+        }
+
+        .logo-redondo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+
+        .card:hover { transform: translateY(-8px); transition: 0.3s; }
+
+        .img-slide {
+            border-radius: 15px;
+            margin: 0 10px;
+            transition: transform .5s ease;
+        }
+
+        .img-slide.center {
+            width: 340px;
+            transform: scale(1.1);
+        }
+
+        .img-slide.side {
+            width: 200px;
+            opacity: 0.85;
+        }
+
+        #multiCarousel { margin-top: 30px; }
+
+
+        footer {
+            background: linear-gradient(90deg, #28446e, #74b5ff);
+            color: white;
+            padding: 45px 10px;
+            text-align: center;
+            margin-top: 50px;
+        }
+
+        .hero-section {
+
+    padding: 80px 20px;
+    text-align: center;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 1.2s ease;
+}
+
+    </style>
+</head>
+
+<body>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom shadow-sm py-3">
+    <div class="container-fluid">
+
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="/">
+            <img src="/Imagenes/logo.jpg" alt="Logo" class="logo-redondo me-2">
+            LittleDent
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item"><a class="nav-link text-white" href="/"><i class="fa fa-home"></i> Inicio</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="/pacientes"><i class="fa fa-users"></i> Pacientes</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="/historia-clinica"><i class="fa fa-file-medical"></i> Historia Clínica</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="/citas"><i class="fa fa-calendar-check"></i> Citas</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="/boletas"><i class="fa fa-receipt"></i> Boletas</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="/recetas"><i class="fa fa-prescription"></i> Recetas</a></li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+
+<section class="hero-section d-flex flex-column justify-content-center align-items-center text-center">
+    <h2 class="fw-bold mb-2" style="color: black;">Bienvenido a LittleDent</h2>
+    <p class="fs-5" style="color: black;">Cuidamos la sonrisa de los más pequeños con amor y profesionalismo.</p>
+</section>
+
+
+<div class="container my-5">
+    <div class="row align-items-center">
+
+
+        <div class="col-md-7">
+            <div id="multiCarousel" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+
+                    <div class="carousel-item active text-center">
+                        <img src="/Imagenes/carrusel1.jpg" class="d-block w-100 img-fluid"
+                             style="max-height: 420px; border-radius: 20px; object-fit: cover;">
+                    </div>
+
+                    <div class="carousel-item text-center">
+                        <img src="/Imagenes/carrusel2.jpg" class="d-block w-100 img-fluid"
+                             style="max-height: 420px; border-radius: 20px; object-fit: cover;">
+                    </div>
+
+                    <div class="carousel-item text-center">
+                        <img src="/Imagenes/carrusel3.jpg" class="d-block w-100 img-fluid"
+                             style="max-height: 420px; border-radius: 20px; object-fit: cover;">
+                    </div>
+
+                </div>
+
+                <button class="carousel-control-prev" type="button" data-bs-target="#multiCarousel" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                </button>
+
+                <button class="carousel-control-next" type="button" data-bs-target="#multiCarousel" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                </button>
+            </div>
+        </div>
+
+ 
+        <div class="col-md-5 mt-4 mt-md-0">
+            <div class="p-4 shadow-sm"
+                 style="background: white; border-radius: 20px; border-left: 6px solid #28446e;">
+                
+                <h4 class="fw-bold text-primary"> Misión</h4>
+                <p style="text-align: justify;">
+                    Brindar servicios odontopediátricos de la más alta calidad a niños y adolescentes, con un enfoque especial en pacientes con TEA, TDAH y Síndrome de Down. Nos dedicamos a crear un ambiente seguro, comprensivo y adaptado a sus necesidades sensoriales y de comunicación, utilizando técnicas de manejo de conducta avanzadas y tecnología de vanguardia, para promover la salud bucal y el bienestar integral de nuestros pacientes.
+                </p>
+
+                <h4 class="fw-bold text-primary mt-4"> Visión</h4>
+                <p style="text-align: justify;">
+                   Ser la clínica odontopediátrica de referencia en Lima, reconocida por su excelencia, innovación y liderazgo en la atención dental especializada, inclusiva y humanizada para niños neurodivergentes, transformando la experiencia odontológica en un proceso positivo para el paciente y su familia.
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+<div class="container my-5">
+    <h3 class="text-center mb-4 fw-bold">Nuestros Servicios</h3>
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <img src="/Imagenes/card2.jpg" class="card-img-top" alt="Servicio">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Odontopediatría</h5>
+                    <p class="card-text">Atención especializada para niños con técnicas modernas y seguras.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <img src="/Imagenes/card3.jpg" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Ortodoncia</h5>
+                    <p class="card-text">Corrección dental para mejorar la posición de los dientes.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <img src="/Imagenes/card4.jpg" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Sellantes</h5>
+                    <p class="card-text">Protección contra caries para mantener sonrisas saludables.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <img src="/Imagenes/card5.jpg" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Limpiezas Dentales</h5>
+                    <p class="card-text">Eliminación de placa para mantener dientes brillantes.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <img src="/Imagenes/card1.jpg" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Rayos X</h5>
+                    <p class="card-text">Diagnóstico rápido y seguro con tecnología moderna.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow-sm">
+                <img src="/Imagenes/card6.jpg" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">Emergencias</h5>
+                    <p class="card-text">Atención inmediata para cualquier urgencia dental.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+<footer>
+    <p class="fw-bold mb-1">LittleDent</p>
+    <p class="mb-1">Dirección: Av. Guardia Civil 1321 - Lima, Perú</p>
+
+    <p class="mb-2">Síguenos:</p>
+
+    <div>
+        <a href="#" class="me-3 text-white"><i class="fab fa-facebook"></i> Facebook</a>
+        <a href="#" class="me-3 text-white"><i class="fab fa-instagram"></i> Instagram</a>
+        <a href="#" class="text-white"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

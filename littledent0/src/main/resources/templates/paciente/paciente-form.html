@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Paciente</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body {
+            background: #f1f8ff;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+
+        .banner {
+            width: 100%;
+            padding: 10px 0;
+            background: linear-gradient(90deg, #28446e, #74b5ff);
+            text-align: center;
+            color: white;
+            font-size: 14px;
+        }
+
+
+        .navbar-custom {
+            background: linear-gradient(90deg, #28446e, #4dabff);
+        }
+
+        .logo-redondo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+  
+        .page-box {
+            background: white;
+            padding: 35px;
+            margin: 40px auto;
+            border-radius: 15px;
+            box-shadow: 0px 4px 12px rgba(0,0,0,0.15);
+            max-width: 750px;
+        }
+
+        h2 {
+            font-weight: 700;
+            color: #28446e;
+            margin-bottom: 25px;
+        }
+
+        
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            color: #28446e;
+        }
+
+        input {
+            padding: 10px;
+            width: 100%;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        
+        .error-msg {
+            display: block;
+            height: 18px;
+            color: red;
+            font-size: 14px;
+            margin-top: -10px;
+            margin-bottom: 10px;
+        }
+
+    
+        .btn-black {
+            background: #000;
+            color: white;
+            font-weight: bold;
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+
+
+        .btn-black:hover {
+            background: #333;
+        }
+
+        .btn-blue {
+            background: #28446e;
+            color: white;
+            font-weight: bold;
+            padding: 10px 18px;
+            border-radius: 8px;
+        }
+      
+        .btn-blue:hover {
+            background: #6c757d;
+        }
+
+     
+        footer {
+            width: 100%;
+            background: linear-gradient(90deg, #28446e, #74b5ff);
+            color: white;
+            padding: 25px 10px;
+            text-align: center;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom py-3 shadow-sm">
+    <div class="container-fluid">
+
+        <a class="navbar-brand fw-bold d-flex align-items-center" href="/">
+            <img src="/Imagenes/logo.jpg" class="logo-redondo me-2"> LittleDent
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div id="nav" class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+
+                <li class="nav-item"><a class="nav-link text-white" href="/"><i class="fa fa-home"></i> Inicio</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="/pacientes"><i class="fa fa-users"></i> Pacientes</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="/historia-clinica"><i class="fa fa-file-medical"></i> Historia Clínica</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="/citas"><i class="fa fa-calendar-check"></i> Citas</a></li>
+
+                <li class="nav-item"><a class="nav-link text-white" href="/boletas"><i class="fa fa-receipt"></i> Boletas</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="/recetas"><i class="fa fa-prescription"></i> Recetas</a></li>
+
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+
+
+<div class="page-box">
+
+    <h2><i class="fa-solid fa-user-pen"></i> Registrar / Editar Paciente</h2>
+
+    <form th:action="@{/pacientes/guardar}" th:object="${paciente}" method="post">
+
+        <label>DNI:</label>
+        <input type="text" th:field="*{dni}">
+        <span class="error-msg"
+              th:if="${#fields.hasErrors('dni')}"
+              th:text="'El DNI es obligatorio'"></span>
+
+        <label>Nombres:</label>
+        <input type="text" th:field="*{nombres}">
+        <span class="error-msg"
+              th:if="${#fields.hasErrors('nombres')}"
+              th:text="'El nombre es obligatorio'"></span>
+
+        <label>Teléfono:</label>
+        <input type="text" th:field="*{telefono}">
+
+        <label>Dirección:</label>
+        <input type="text" th:field="*{direccion}">
+
+        <button type="submit" class="btn-black">
+            <i class="fa-solid fa-save"></i> Guardar
+        </button>
+
+        <a href="/pacientes" class="btn-blue">
+            <i class="fa-solid fa-arrow-left"></i> Regresar
+        </a>
+
+    </form>
+
+</div>
+
+
+
+
+<footer>
+    <p class="fw-bold mb-1">LittleDent</p>
+    <p class="mb-1">Dirección: Av. Guardia Civil 1321 - Lima, Perú</p>
+
+    <p class="mb-2">Síguenos:</p>
+
+    <div>
+        <a href="#" class="me-3 text-white"><i class="fab fa-facebook"></i> Facebook</a>
+        <a href="#" class="me-3 text-white"><i class="fab fa-instagram"></i> Instagram</a>
+        <a href="#" class="text-white"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+    </div>
+</footer>
+
+</body>
+</html>
